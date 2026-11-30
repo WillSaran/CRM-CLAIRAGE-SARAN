@@ -84,7 +84,8 @@ const {useState,useEffect,useCallback,useContext} = React;
 //   apiKey              : facultatif
 //   memoireSpreadsheetId: Google Sheet « La mémoire — Éclairage » (onglets créés par le CRM au besoin)
 //   gmailLibelles       : libellés Gmail à afficher dans Courriel, séparés par des virgules
-const APP_VERSION = 'v11';
+const APP_VERSION = 'v11.1';
+// v11.1 : l'ID du Google Sheet « La mémoire » est inscrit par défaut (plus besoin de le coller sur un nouvel ordinateur).
 // v11 : liste des clients d'Orion (onglet « Clients Orion ») importée à la main dans Réglages ; téléphone, adresse et courriel
 //       affichés dans les fiches et commandes ; recherche par nom, téléphone ou adresse, même pour les clients sans commande récente.
 // v10 : recherche élargie (description, notes, contracteur, client final, adresse de livraison), « Infos de la commande » par commande client,
@@ -94,8 +95,9 @@ const APP_VERSION = 'v11';
 //      et connexion gardée sur l'appareil (plus besoin de tout refaire en rouvrant l'onglet).
 // v2 : l'ID client est public (Google l'envoie à chaque visiteur) : il est mis ici pour ne plus avoir à le coller.
 const CLIENT_ID_ECLAIRAGE = '788746263116-innh7g6ogpeln3mdn4mosan1q3h25i8h.apps.googleusercontent.com';
-const DEFAULT_CFG = {clientId:CLIENT_ID_ECLAIRAGE, apiKey:'', memoireSpreadsheetId:'', gmailLibelles:''};
-function loadCfg(){ try{ const r = localStorage.getItem('ems_cfg'); if(!r) return {...DEFAULT_CFG}; const c = {...DEFAULT_CFG, ...JSON.parse(r)}; if(!c.clientId) c.clientId = CLIENT_ID_ECLAIRAGE; return c; }catch(e){ return {...DEFAULT_CFG}; } }
+const MEMOIRE_ECLAIRAGE = '1-9nWaE_v_kasuSKauWfgweh-UnWdUUg6-rOJ1U7BaEw';
+const DEFAULT_CFG = {clientId:CLIENT_ID_ECLAIRAGE, apiKey:'', memoireSpreadsheetId:MEMOIRE_ECLAIRAGE, gmailLibelles:''};
+function loadCfg(){ try{ const r = localStorage.getItem('ems_cfg'); if(!r) return {...DEFAULT_CFG}; const c = {...DEFAULT_CFG, ...JSON.parse(r)}; if(!c.clientId) c.clientId = CLIENT_ID_ECLAIRAGE; if(!c.memoireSpreadsheetId) c.memoireSpreadsheetId = MEMOIRE_ECLAIRAGE; return c; }catch(e){ return {...DEFAULT_CFG}; } }
 function saveCfg(c){ try{ localStorage.setItem('ems_cfg', JSON.stringify(c)); }catch(e){} }
 
 // Permissions demandées à la connexion (le moins possible). La lecture de Gmail est demandée seulement en ouvrant Courriel.
